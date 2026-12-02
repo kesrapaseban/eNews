@@ -1,0 +1,6 @@
+{
+  "name": "WartaNusantara",
+  "description": "Aplikasi lintas platform Android & iPhone - Portal berita dengan ruang chat terenkripsi tersembunyi (ShadowChat) dan sinkronisasi real-time via WebSocket.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,268 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted designated admin allowlist entry mapped by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Private user profile, billing tier, PIN, and settings isolated from other users.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_.]{3,24}$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "bio": { "type": "string", "maxLength": 200 },
+        "avatarColor": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "avatarPhoto": { "type": "string", "maxLength": 250000 },
+        "pin": { "type": "string", "minLength": 4, "maxLength": 4, "pattern": "^[0-9]{4}$" },
+        "plan": { "type": "string", "enum": ["trial", "paid"] },
+        "activePlanId": { "type": "string", "maxLength": 64 },
+        "activePlanName": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "isAdmin": { "type": "boolean" },
+        "trialEndsAt": { "type": "number" },
+        "paidUntil": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "settings": { "type": "object" },
+        "featureOverrides": { "type": "object" },
+        "lastActiveAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "username", "email", "bio", "avatarColor", "pin", "plan", "status", "isAdmin", "trialEndsAt", "settings", "featureOverrides", "lastActiveAt", "createdAt", "updatedAt"]
+    },
+    "PublicDirectoryProfile": {
+      "title": "PublicDirectoryProfile",
+      "description": "Zero-PII public profile used for @username contact discovery.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_.]{3,24}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "bio": { "type": "string", "maxLength": 200 },
+        "avatarColor": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "isSearchable": { "type": "boolean" },
+        "online": { "type": "boolean" },
+        "lastActiveAt": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "name", "bio", "avatarColor", "isSearchable", "online", "lastActiveAt", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Immutable unique reservation document for a user's @username.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_.]{3,24}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "RegisteredDevice": {
+      "title": "RegisteredDevice",
+      "description": "Device registration lock preventing duplicate trial account creation from the same device.",
+      "type": "object",
+      "properties": {
+        "deviceId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "deviceFingerprint": { "type": "string", "minLength": 4, "maxLength": 128 },
+        "deviceLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_.]{3,24}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["deviceId", "deviceFingerprint", "deviceLabel", "uid", "username", "createdAt"]
+    },
+    "TierConfigDoc": {
+      "title": "TierConfigDoc",
+      "description": "Dynamic subscription packages, duration days, pricing, and trial/paid feature matrices.",
+      "type": "object",
+      "properties": {
+        "trialDays": { "type": "number" },
+        "trialMaxChats": { "type": "number" },
+        "monthlyPriceLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "yearlyPriceLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "trialFeatures": { "type": "object" },
+        "paidFeatures": { "type": "object" },
+        "plans": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trialDays", "trialMaxChats", "monthlyPriceLabel", "yearlyPriceLabel", "trialFeatures", "paidFeatures", "plans", "updatedAt"]
+    },
+    "ChatThreadDoc": {
+      "title": "ChatThreadDoc",
+      "description": "Encrypted chat thread header with bounded participant list.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantIds": { "type": "array" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "avatarColor": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "peerUsername": { "type": "string", "maxLength": 32 },
+        "pinned": { "type": "boolean" },
+        "muted": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "disappearing": { "type": "string", "enum": ["off", "5s", "1m", "24h"] },
+        "lastMessageText": { "type": "string", "maxLength": 300 },
+        "lastMessageAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "participantIds", "name", "avatarColor", "pinned", "muted", "archived", "disappearing", "lastMessageText", "lastMessageAt", "createdAt", "updatedAt"]
+    },
+    "ChatMessageDoc": {
+      "title": "ChatMessageDoc",
+      "description": "Individual message inside a chat thread subcollection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chatId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "participantIds": { "type": "array" },
+        "type": { "type": "string", "enum": ["text", "image", "audio", "gif", "location", "file", "poll"] },
+        "content": { "type": "string", "maxLength": 4000 },
+        "mediaUrl": { "type": "string", "maxLength": 250000 },
+        "onceView": { "type": "boolean" },
+        "onceOpened": { "type": "boolean" },
+        "starred": { "type": "boolean" },
+        "reactions": { "type": "array" },
+        "timestamp": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "chatId", "senderId", "senderName", "participantIds", "type", "content", "onceView", "onceOpened", "starred", "reactions", "timestamp", "createdAt", "updatedAt"]
+    },
+    "StoryDoc": {
+      "title": "StoryDoc",
+      "description": "Ephemeral encrypted status story.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "bg": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "avatarColor": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "isActive": { "type": "boolean" },
+        "timestamp": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "author", "text", "bg", "avatarColor", "isActive", "timestamp", "createdAt"]
+    },
+    "CallLogDoc": {
+      "title": "CallLogDoc",
+      "description": "Private voice and video call log belonging to a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chatId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "avatarColor": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "type": { "type": "string", "enum": ["voice", "video"] },
+        "direction": { "type": "string", "enum": ["incoming", "outgoing", "missed"] },
+        "duration": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "timestamp": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "chatId", "name", "avatarColor", "type", "direction", "duration", "timestamp", "createdAt"]
+    },
+    "UpgradeRequestDoc": {
+      "title": "UpgradeRequestDoc",
+      "description": "User subscription package upgrade request subject to admin verification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_.]{3,24}$" },
+        "planId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "durationDays": { "type": "number" },
+        "priceLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "paymentNote": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "userName", "username", "planId", "planName", "durationDays", "priceLabel", "paymentNote", "status", "createdAt", "updatedAt"]
+    },
+    "AdminAuditLogDoc": {
+      "title": "AdminAuditLogDoc",
+      "description": "Immutable admin action audit trail.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "target": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "detail": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "action", "target", "detail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Designated admin allowlist keyed by Firebase Auth UID."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Private user account, PII, billing state, PIN, and settings."
+    },
+    "/public_profiles/{uid}": {
+      "schema": { "$ref": "#/entities/PublicDirectoryProfile" },
+      "description": "Non-PII public profile directory for @username lookup."
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Immutable reservation preventing duplicate @usernames."
+    },
+    "/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/RegisteredDevice" },
+      "description": "Device registration registry enforcing one trial registration per device."
+    },
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/TierConfigDoc" },
+      "description": "Global dynamic subscription packages, pricing, duration, and feature flags (doc id: tiers)."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThreadDoc" },
+      "description": "Encrypted chat thread headers with bounded participantIds."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageDoc" },
+      "description": "Messages belonging to a parent chat thread."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/StoryDoc" },
+      "description": "Ephemeral encrypted status updates."
+    },
+    "/call_logs/{callId}": {
+      "schema": { "$ref": "#/entities/CallLogDoc" },
+      "description": "Private call history entries scoped to ownerId."
+    },
+    "/upgrade_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/UpgradeRequestDoc" },
+      "description": "Subscription upgrade verification requests."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLogDoc" },
+      "description": "Append-only admin audit log entries."
+    }
+  }
+}

@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.mode-dark, .mode-dark *, .dark, .dark *));
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Dynamic News Theme Tokens (Default: Biru Profesional / MetroBerita) */
+  --news-primary: #1d4ed8;
+  --news-primary-hover: #1e40af;
+  --news-soft: #eff6ff;
+  --news-soft-border: #bfdbfe;
+  --news-soft-text: #1e3a8a;
+  --news-bg: #f8fafc;
+  --news-surface: #ffffff;
+  --news-surface-2: #f1f5f9;
+  --news-border: #e2e8f0;
+  --news-text: #0f172a;
+  --news-muted: #64748b;
+
+  /* Dynamic Vault Chat Theme Tokens */
+  --vault-bg: #0b141a;
+  --vault-surface: #111b21;
+  --vault-surface-2: #1f2c34;
+  --vault-border: #1e293b;
+  --vault-bubble-me: #005c4b;
+  --vault-bubble-them: #202c33;
+  --vault-accent: #10b981;
+  --vault-accent-text: #022c22;
+  --vault-text: #f1f5f9;
+  --vault-muted: #94a3b8;
+  --vault-wall-dot: rgba(16, 185, 129, 0.09);
+}
+
+/* Dark Mode Overrides for News Portal */
+#app-shell.mode-dark {
+  --news-bg: #0b1120;
+  --news-surface: #111827;
+  --news-surface-2: #1f2937;
+  --news-border: #1e293b;
+  --news-text: #f8fafc;
+  --news-muted: #94a3b8;
+  --news-soft: rgba(29, 78, 216, 0.18);
+  --news-soft-border: rgba(96, 165, 250, 0.3);
+  --news-soft-text: #bfdbfe;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+input,
+textarea,
+select {
+  user-select: text;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #0f172a;
+  color: #0f172a;
+  overflow: hidden;
+  height: 100dvh;
+  width: 100vw;
+}
+
+#root {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.font-serif-news {
+  font-family: 'Merriweather', Georgia, serif;
+}
+
+/* Dynamic Theme Utility Classes */
+.news-bg-primary { background-color: var(--news-primary); }
+.news-text-primary { color: var(--news-primary); }
+.news-bg-soft { background-color: var(--news-soft); }
+.news-border-soft { border-color: var(--news-soft-border); }
+.news-text-soft { color: var(--news-soft-text); }
+.news-bg { background-color: var(--news-bg); color: var(--news-text); }
+.news-surface { background-color: var(--news-surface); border-color: var(--news-border); color: var(--news-text); }
+.news-surface-2 { background-color: var(--news-surface-2); color: var(--news-text); }
+.news-border { border-color: var(--news-border); }
+.news-text { color: var(--news-text); }
+.news-muted { color: var(--news-muted); }
+.news-gradient-auth {
+  background: linear-gradient(135deg, var(--news-primary), var(--news-primary-hover), #0f172a);
+}
+
+.vault-bg { background-color: var(--vault-bg); color: var(--vault-text); }
+.vault-surface { background-color: var(--vault-surface); border-color: var(--vault-border); color: var(--vault-text); }
+.vault-surface-2 { background-color: var(--vault-surface-2); color: var(--vault-text); }
+.vault-bubble-me { background-color: var(--vault-bubble-me); color: #ffffff; }
+.vault-bubble-them { background-color: var(--vault-bubble-them); color: var(--vault-text); }
+.vault-accent-bg { background-color: var(--vault-accent); color: var(--vault-accent-text); }
+.vault-accent-text { color: var(--vault-accent); }
+.vault-border { border-color: var(--vault-border); }
+.vault-text-muted { color: var(--vault-muted); }
+
+/* Mobile shell responsive container */
+#app-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  max-width: 100%;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+
+@media (min-width: 520px) {
+  #app-shell {
+    width: 412px;
+    height: min(860px, 94dvh);
+    border-radius: 36px;
+    padding-top: 0;
+    padding-bottom: 0;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55), 0 0 0 8px #1e293b, 0 0 0 10px #334155;
+  }
+}
+
+/* Full-bleed edge-to-edge layout inside real Android APK, iOS IPA, or installed PWA */
+body.native-app #app-shell {
+  width: 100% !important;
+  height: 100dvh !important;
+  max-width: 100% !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-top: var(--safe-top) !important;
+  padding-bottom: var(--safe-bottom) !important;
+}
+
+@media (display-mode: standalone) {
+  #app-shell {
+    width: 100% !important;
+    height: 100dvh !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding-top: var(--safe-top) !important;
+    padding-bottom: var(--safe-bottom) !important;
+  }
+}
+
+/* Custom Scrollbars */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Push notification animation */
+@keyframes slideDownNotif {
+  0% { transform: translateY(-130%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideUpNotif {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-130%); opacity: 0; }
+}
+.notif-enter { animation: slideDownNotif 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.notif-exit { animation: slideUpNotif 0.3s ease-in forwards; }
+
+/* Voice wave animations */
+@keyframes wavePulse {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.wave-bar {
+  animation: wavePulse 0.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Live location radar */
+@keyframes radarPing {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.radar-ring {
+  animation: radarPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Animated GIF Stickers */
+@keyframes bounceJoy {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-10px) scale(1.08); }
+  60% { transform: translateY(-4px) scale(0.96); }
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.22); }
+  45% { transform: scale(1.02); }
+  65% { transform: scale(1.18); }
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes shakeLaugh {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg) scale(1.05); }
+  75% { transform: rotate(10deg) scale(1.05); }
+}
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.anim-bounce { animation: bounceJoy 1.1s infinite; }
+.anim-heart { animation: heartbeat 1.2s infinite; }
+.anim-spin { animation: spinSlow 4s linear infinite; }
+.anim-laugh { animation: shakeLaugh 0.55s infinite; }
+.anim-float { animation: floatUp 1.8s ease-in-out infinite; }
+
+/* Chat wallpapers */
+.chat-wallpaper {
+  background-color: var(--vault-bg);
+  background-image:
+    radial-gradient(var(--vault-wall-dot) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+.chat-wallpaper-lines {
+  background-color: var(--vault-bg);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--vault-wall-dot) 0,
+    var(--vault-wall-dot) 1px,
+    transparent 0,
+    transparent 22px
+  );
+}
+.chat-wallpaper-plain {
+  background-color: var(--vault-bg);
+  background-image: none;
+}
+
+/* Anti-Intip Privacy Blur */
+.privacy-blur {
+  filter: blur(11px);
+  transition: filter 0.2s ease;
+  pointer-events: none;
+}
+
+/* Story gradient ring */
+.story-ring {
+  background: linear-gradient(135deg, var(--vault-accent), #38bdf8, #a855f7);
+  padding: 2px;
+}
+
+/* Shake error for PIN */
+@keyframes pinShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+.shake-error { animation: pinShake 0.35s ease; }
+
+/* Search match highlight */
+mark.search-hl {
+  background: #facc15;
+  color: #0f172a;
+  border-radius: 3px;
+  padding: 0 2px;
+}

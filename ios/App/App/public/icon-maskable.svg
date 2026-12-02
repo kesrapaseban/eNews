@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="mbMaskBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="mbMaskAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <!-- Full-bleed background for Android maskable/adaptive icons (safe zone >= 15% padding) -->
+  <rect width="512" height="512" fill="url(#mbMaskBg)"/>
+  <g transform="translate(88 88) scale(0.65625)">
+    <path d="M120 356V156h56l80 124 80-124h56v200h-52V242l-70 106h-28l-70-106v114h-52z" fill="#ffffff"/>
+    <rect x="120" y="384" width="188" height="22" rx="11" fill="url(#mbMaskAccent)"/>
+    <circle cx="372" cy="395" r="14" fill="#fbbf24"/>
+  </g>
+</svg>
